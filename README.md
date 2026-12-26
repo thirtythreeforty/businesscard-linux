@@ -25,9 +25,20 @@ Make sure submodules are initialized:
 
 	git submodule update --init
 
+Apply the compatibility patches to Buildroot:
+
+    ./prepare-buildroot.sh
+	
 Change to the top-level Buildroot directory:
 
 	cd buildroot
+
+When building on a modern distribution (recent GCC, glibc, CMake, or a
+non-C locale), export these settings first:
+
+	export LC_ALL=C
+	export HOST_CFLAGS="-O2 -std=gnu11 -fcommon"
+	export CMAKE_POLICY_VERSION_MINIMUM=3.5
 
 Initialize the configuration, including the defconfig and this external directory:
 
@@ -38,6 +49,8 @@ And compile:
 	make
 
 This may take a couple hours to do from scratch, depending on the speed of your machine.
+
+The generated firmware image is `output/images/flash.bin`.
 
 ## Installation
 
