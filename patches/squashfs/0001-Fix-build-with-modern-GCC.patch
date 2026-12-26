@@ -1,0 +1,72 @@
+--- a/squashfs-tools/mksquashfs.h
++++ b/squashfs-tools/mksquashfs.h
+@@ -133,7 +133,7 @@
+ #define BLOCK_OFFSET 2
+ 
+ extern struct cache *reader_buffer, *fragment_buffer, *reserve_cache;
+-struct cache *bwriter_buffer, *fwriter_buffer;
++extern struct cache *bwriter_buffer, *fwriter_buffer;
+ extern struct queue *to_reader, *to_deflate, *to_writer, *from_writer,
+ 	*to_frag, *locked_fragment, *to_process_frag;
+ extern struct append_file **file_mapping;
+--- a/squashfs-tools/mksquashfs.c
++++ b/squashfs-tools/mksquashfs.c
+@@ -399,8 +399,9 @@
+ }
+ 
+ 
+-void sighandler()
++void sighandler(int sig)
+ {
++	(void)sig;
+ 	EXIT_MKSQUASHFS();
+ }
+ 
+--- a/squashfs-tools/progressbar.c
++++ b/squashfs-tools/progressbar.c
+@@ -52,8 +52,9 @@
+ pthread_mutex_t progress_mutex = PTHREAD_MUTEX_INITIALIZER;
+ 
+ 
+-static void sigwinch_handler()
++static void sigwinch_handler(int sig)
+ {
++	(void)sig;
+ 	struct winsize winsize;
+ 
+ 	if(ioctl(1, TIOCGWINSZ, &winsize) == -1) {
+@@ -66,8 +67,9 @@
+ }
+ 
+ 
+-static void sigalrm_handler()
++static void sigalrm_handler(int sig)
+ {
++	(void)sig;
+ 	rotate = (rotate + 1) % 4;
+ }
+ 
+--- a/squashfs-tools/unsquashfs.c
++++ b/squashfs-tools/unsquashfs.c
+@@ -130,8 +130,9 @@
+ }
+ 
+ 
+-void sigwinch_handler()
++void sigwinch_handler(int sig)
+ {
++	(void)sig;
+ 	struct winsize winsize;
+ 
+ 	if(ioctl(1, TIOCGWINSZ, &winsize) == -1) {
+@@ -144,8 +145,9 @@
+ }
+ 
+ 
+-void sigalrm_handler()
++void sigalrm_handler(int sig)
+ {
++	(void)sig;
+ 	rotate = (rotate + 1) % 4;
+ }
+ 
