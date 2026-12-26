@@ -25,6 +25,10 @@ Make sure submodules are initialized:
 
 	git submodule update --init
 
+Apply the compatibility patches to Buildroot:
+
+    ./prepare-buildroot.sh
+	
 Change to the top-level Buildroot directory:
 
 	cd buildroot
